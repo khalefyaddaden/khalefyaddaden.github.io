@@ -1,0 +1,92 @@
+/* Braid calculator (see _includes/braids.liquid). Colours follow the site theme. */
+#braids {
+  --bg: var(--global-bg-color);
+  --ink: var(--global-text-color);
+  --accent: var(--global-theme-color);
+  --soft: #666666;
+  --line: #cccccc;
+  --panel: #f6f5f7;
+  --c1: #d9480f;
+  --c2: #1769c2;
+  --c3: #d99a00;
+  --c4: #0a8f6c;
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+}
+html[data-theme="dark"] #braids {
+  --soft: #a9a9ad;
+  --line: #4a4a50;
+  --panel: #27272a;
+  --c1: #ff7a45;
+  --c2: #58a6ff;
+  --c3: #ffc93c;
+  --c4: #35cfa3;
+}
+#braids *, #braids *::before, #braids *::after { box-sizing: border-box; min-width: 0; }
+#braids .m { font-family: "STIX Two Text", "Times New Roman", Georgia, serif; }
+#braids p { margin: 0; }
+#braids sub, #braids sup { font-size: 0.68em; line-height: 0; }
+
+/* 3D view */
+#bz-scene { position: relative; overflow: hidden; height: 62vh; min-height: 360px; max-height: 600px; }
+#bz-scene canvas { position: absolute; top: 0; left: 0; display: block; cursor: grab; touch-action: none; }
+#bz-scene canvas:active { cursor: grabbing; }
+#bz-scene canvas:focus { outline: none; }
+#braids .et { position: absolute; left: 0; top: 0; pointer-events: none; font-weight: 600; white-space: nowrap; text-shadow: 0 0 4px var(--bg), 0 0 4px var(--bg), 0 0 4px var(--bg); }
+#braids .et.g { font-weight: 400; }
+#braids .ti { position: absolute; top: 8px; left: 0; width: 50%; text-align: center; font-size: 15px; font-weight: 500; padding: 0 6px; pointer-events: none; z-index: 1; }
+#braids .ti + .ti { left: 50%; }
+#bz-eg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 34px; pointer-events: none; }
+#braids #bz-aide { position: absolute; left: 0; right: 0; bottom: 6px; padding: 0 12px; font-size: 13px; line-height: 1.3; pointer-events: none; text-align: center; }
+#bz-aide span { color: var(--soft); }
+#bz-aide .doigt { display: none; }
+@media (pointer: coarse) {
+  #bz-aide .doigt { display: inline; }
+  #bz-aide .souris { display: none; }
+}
+#braids #bz-err { padding: 48px 20px; }
+
+/* Controls */
+#bz-pan { background: var(--panel); border-top: 1px solid var(--line); padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 24px; }
+@media (min-width: 640px) {
+  #bz-pan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #bz-pan .w { grid-column: 1 / -1; }
+}
+#braids .lab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-size: 14px; margin: 0 0 5px; color: var(--soft); }
+#braids .lab span { color: var(--soft); }
+#braids .ls { margin-top: 12px; }
+#braids button { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; min-height: 42px; margin: 0; padding: 0 8px; box-shadow: none; text-transform: none; letter-spacing: normal; cursor: pointer; user-select: none; -webkit-user-select: none; }
+#braids button:hover:not(:disabled) { border-color: var(--accent); }
+#braids button:disabled { opacity: 0.4; cursor: default; }
+#braids button:focus-visible, #braids input:focus-visible, #braids .bz-f:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+#braids .rg { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#braids .rg.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#braids .rg.un { grid-template-columns: minmax(0, 1fr); }
+#braids .rg.m button { font-size: 20px; }
+#bz-ecart { display: block; width: 100%; height: 28px; margin: 0; accent-color: var(--accent); }
+#braids .chk { display: flex; gap: 8px; align-items: center; min-height: 36px; margin: 0; font-size: 15px; cursor: pointer; }
+#bz-rx { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--accent); }
+
+/* The product being edited */
+#bz-mot { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; max-height: 260px; overflow-y: auto; font-size: 20px; }
+#braids .bz-l { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; position: relative; }
+#bz-mot > .bz-l { display: flex; min-height: 42px; }
+#braids .bz-l .bz-l { min-width: 38px; min-height: 36px; padding: 3px; border: 1px dashed var(--line); border-radius: 6px; cursor: pointer; }
+#braids .bz-l .bz-l.act { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#braids .bz-f { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#braids .bz-f > span:not(.bz-l) { white-space: nowrap; }
+#braids .bz-f:hover { border-color: var(--accent); }
+#braids .bz-f.sel { outline: 2px solid var(--accent); outline-offset: 0; }
+#braids .bz-f.co { flex-wrap: wrap; }
+#braids .bz-f.co > b { font-weight: 400; font-size: 24px; }
+#braids .pris { opacity: 0.3; }
+#braids .ins { align-self: stretch; min-height: 34px; width: 4px; margin: 0 -5px; border-radius: 2px; background: var(--accent); flex: none; z-index: 1; }
+#braids #bz-fant { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; font-size: 20px; background: var(--bg); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
+#braids #bz-fant.jeter { opacity: 0.65; text-decoration: line-through; border-color: var(--c1); }
+#braids #bz-msg { margin-top: 6px; font-size: 14px; color: var(--soft); min-height: 20px; }
+#braids #bz-etat { margin-top: 2px; font-size: 15px; }
