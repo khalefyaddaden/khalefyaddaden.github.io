@@ -263,7 +263,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt"]
+  exclude: ["robots.txt", "assets/js/braids.js", "assets/css/braids.css"]
   uglifier_args:
     harmony: true
 

@@ -1,0 +1,61 @@
+{::nomarkdown}
+<link rel="stylesheet" href="{{ '/assets/css/braids.css' | relative_url | bust_file_cache }}">
+<div id="braids">
+  <div id="bz-scene">
+    <p class="ti">Concatenation</p>
+    <p class="ti">Product braid</p>
+    <span id="bz-eg" class="m">=</span>
+    <p id="bz-err" hidden>The 3D view could not be loaded (WebGL or the three.js library is unavailable).</p>
+    <p id="bz-aide">
+      <span class="souris">Drag: rotate · Click, then wheel: zoom · Right-click and drag: move</span>
+      <span class="doigt">One finger: rotate · Two fingers: zoom and move</span>
+    </p>
+  </div>
+  <div id="bz-pan">
+    <div class="w">
+      <p class="lab"><span id="bz-lm">Product, from bottom to top</span><span id="bz-nb"></span></p>
+      <div id="bz-mot" class="m" role="group" aria-labelledby="bz-lm"></div>
+      <p id="bz-msg" aria-live="polite"></p>
+      <p id="bz-etat" aria-live="polite"></p>
+    </div>
+    <div>
+      <p class="lab" id="bz-lp">Add an elementary pure braid</p>
+      <div class="rg m" id="bz-pA" role="group" aria-labelledby="bz-lp"></div>
+    </div>
+    <div>
+      <p class="lab" id="bz-lc">Add a commutator</p>
+      <div class="rg un m" role="group" aria-labelledby="bz-lc">
+        <button type="button" data-g="com">(<i>g</i>, <i>h</i>) = <i>g h g</i><sup>−1</sup> <i>h</i><sup>−1</sup></button>
+      </div>
+      <p class="lab ls" id="bz-ls">Add a half twist (not pure)</p>
+      <div class="rg m" id="bz-pS" role="group" aria-labelledby="bz-ls"></div>
+    </div>
+    <div>
+      <p class="lab" id="bz-lo">Selected factor</p>
+      <div class="rg deux" role="group" aria-labelledby="bz-lo">
+        <button type="button" id="bz-inv">Invert</button><button type="button" id="bz-sup">Remove</button>
+      </div>
+    </div>
+    <div>
+      <p class="lab" id="bz-la">Whole product</p>
+      <div class="rg" role="group" aria-labelledby="bz-la">
+        <button type="button" id="bz-ann">Undo</button><button type="button" id="bz-vid">Clear</button><button type="button" id="bz-rejouer">Replay</button>
+      </div>
+    </div>
+    <div>
+      <p class="lab" id="bz-lv">View</p>
+      <div class="rg deux" role="group" aria-labelledby="bz-lv">
+        <button type="button" id="bz-v0">Oblique</button><button type="button" id="bz-v1">Front</button>
+      </div>
+    </div>
+    <div>
+      <label class="lab" for="bz-ecart">Gap between the factors</label>
+      <input type="range" id="bz-ecart" min="0" max="1" step="0.01" value="0">
+      <label class="chk" for="bz-rx"><input type="checkbox" id="bz-rx" checked>See the back strand through the front one</label>
+    </div>
+  </div>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" integrity="sha384-I0DMsfimAPIqWT8lF+oA997gRgdUi3jhidoTq3fN0zmn35smXZukD01FLnsPRU9i" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/braids.js' | relative_url | bust_file_cache }}"></script>
+{:/nomarkdown}
